@@ -1,0 +1,14 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revolut QR scanner</title>
+<style>body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;margin:0;padding:20px;text-align:center;background:#f4f4f7}
+a.b{display:block;background:#191c1f;color:#fff;text-decoration:none;font-size:20px;padding:18px 28px;border-radius:14px;margin:14px 0}
+p{color:#555;max-width:340px;line-height:1.4}</style></head><body>
+<a class="b" id="open" href="revolut://app/payments-qr-scan">Open Revolut scanner</a>
+<p>In Revolut: <b>Upload → Choose from Gallery</b>, pick the saved QR image, check, send.</p>
+<script>
+var android=/android/i.test(navigator.userAgent);
+var url=android?"intent://app/payments-qr-scan#Intent;scheme=revolut;package=com.revolut.revolut;end":"revolut://app/payments-qr-scan";
+document.getElementById("open").href=url;
+setTimeout(function(){location.href=url},150);
+</script></body></html>
